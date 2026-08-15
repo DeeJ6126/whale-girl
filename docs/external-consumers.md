@@ -5,6 +5,7 @@ Local companion applications may read whale-girl state from a running DSH Web pr
 ## Endpoints
 
 - `GET /whale-girl/state` returns the current snapshot with `cache-control: no-store`.
+- `GET /whale-girl/sessions` returns the per-session activity list `[{ id, title, activity, since }]` with `cache-control: no-store`. `activity` is one of `thinking` / `tool:<name>` / `waiting` / `done`; `since` is the session start time in Unix epoch ms. A session disappears from the list when it ends.
 - `GET /whale-girl/events` is an SSE refresh signal. Fetch `/state` after each message and retain polling as a reconnect fallback.
 - `GET /whale-girl/config` returns the current presentation configuration.
 - `GET /whale-girl/assets/*` serves the character manifest and sprite sheets.
